@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="login()" class="h-60">
+  <div>
+    <label class="text-amber-200">Username</label>
+    <input type="text" formControlName="username">
+  </div>
+
+  <div>
+    <label>Password</label>
+    <input type="password" formControlName="password">
+  </div>
+
+  <button type="submit" [disabled]="loading">Se connecter</button>
+
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+</form>
