@@ -1,0 +1,45 @@
+<div
+  class="bg-white w-[260px] h-[420px] flex flex-col rounded-3xl p-4 gap-3
+         shadow-md hover:shadow-xl transition duration-300 border border-blue-100">
+
+  <!-- Image -->
+  <div class="w-full h-[160px] overflow-hidden rounded-2xl bg-blue-50">
+    <img
+      class="h-full w-full object-cover hover:scale-105 transition duration-300"
+      src="{{product.image}}"
+      alt=""
+    >
+  </div>
+
+  <!-- Category -->
+  <span
+    class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full w-fit">
+    {{product.category}}
+  </span>
+
+  <!-- Title -->
+  <h3 class="font-semibold text-sm text-gray-800 line-clamp-2">
+    {{product.title}}
+  </h3>
+
+  <!-- Description -->
+  <p class="text-xs text-gray-500 line-clamp-2">
+    {{product.description}}
+  </p>
+
+  <!-- Bottom section -->
+  <div class="mt-auto flex items-center justify-between w-full">
+
+    <span class="font-bold text-blue-700 text-base">
+      {{product.price}} $
+    </span>
+
+    <button
+      class="bg-blue-600 hover:bg-blue-700 text-white text-sm
+             px-4 py-2 rounded-xl transition shadow-sm">
+      Ajouter
+    </button>
+
+  </div>
+
+</div>

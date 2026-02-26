@@ -1,0 +1,135 @@
+<header
+  class="w-full
+         flex flex-col md:flex-row
+         md:items-center md:justify-between
+         gap-3
+         px-4 md:px-6 py-3
+         bg-gradient-to-r from-blue-950 via-blue-950 to-blue-950
+         text-white
+         rounded-3xl
+         shadow-lg
+         border border-blue-900/60 fixed top-0 left-0 right-0 z-40">
+
+  <div class="flex items-center justify-between w-full md:w-auto">
+
+
+    <h1 class="flex items-center gap-2 text-lg md:text-xl font-bold tracking-wide">
+      <span
+        class="w-8 h-8 flex items-center justify-center
+               rounded-xl bg-blue-700/40 text-blue-200 font-bold">
+        B
+      </span>
+
+      <a routerLink="" class="hover:text-blue-300 transition">
+        Boutique
+      </a>
+    </h1>
+
+    
+    <button
+      (click)="menuOpen = !menuOpen"
+      class="md:hidden p-2 rounded-lg
+             hover:bg-blue-900 transition">
+
+      <svg xmlns="http://www.w3.org/2000/svg"
+           class="w-6 h-6"
+           fill="none"
+           viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+  </div>
+
+
+  <div class="w-full md:flex-1 md:max-w-md md:mx-6 relative">
+
+    <input
+      type="text"
+      placeholder="Rechercher un produit..."
+      (input)="onSearch($event)"
+      class="w-full pl-11 pr-4 py-2 rounded-full
+             bg-blue-900/60 backdrop-blur
+             text-blue-100 placeholder-blue-300
+             border border-blue-800/60
+             outline-none
+             focus:ring-2 focus:ring-blue-500
+             transition">
+
+    <span
+      class="absolute left-4 top-1/2 -translate-y-1/2 text-blue-300">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           class="w-4 h-4"
+           fill="none"
+           viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+      </svg>
+    </span>
+
+  </div>
+
+  <nav
+    class="flex flex-col md:flex-row
+           md:items-center
+           gap-4 md:gap-6
+           text-sm font-medium
+           w-full md:w-auto"
+    [class.hidden]="!menuOpen && isMobile">
+
+    <a
+      routerLink="/about"
+      routerLinkActive="text-blue-400"
+      class="hover:text-blue-300 transition">
+      À propos
+    </a>
+
+    <a
+      routerLink="/cathgory"
+      routerLinkActive="text-blue-400"
+      class="hover:text-blue-300 transition">
+      Catégories
+    </a>
+    <button
+      routerLink="/cart"
+      class="relative w-fit
+             p-2.5 rounded-xl
+             bg-blue-900/50
+             border border-blue-800/60
+             hover:bg-blue-800/60
+             transition">
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-6 h-6 text-blue-200">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M2.25 3h1.386c.51 0 .955.343 1.087.835L5.82 7.5m0 0L7.5 15.75a.75.75 0 0 0 .73.57h8.54a.75.75 0 0 0 .73-.57L19.5 7.5H5.82zM9 20.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm7.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z" />
+      </svg>
+
+      <span
+        class="absolute -top-2 -right-2
+               bg-red-500 text-white
+               text-[10px] font-bold
+               min-w-[18px] h-[18px]
+               px-1 flex items-center justify-center
+               rounded-full shadow">
+      </span>
+
+    </button>
+
+  </nav>
+
+</header>
